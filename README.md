@@ -10,8 +10,11 @@ feel free to fork one of the language files and help translate!
 BetterRTP uses and is compiled with the following libraries:
 
 - [ParticleLib](https://github.com/ByteZ1337/ParticleLib) (included) - Particles library by ByteZ1337. Find all supported particles [here](https://github.com/ByteZ1337/ParticleLib/blob/master/src/main/java/xyz/xenondevs/particle/ParticleEffect.java)
-- [PaperLib](https://github.com/PaperMC/PaperLib) (included) - Library for interfacing with PaperMC specific APIs, used for async chunk loading.
-- [FoliaLib](https://github.com/TechnicallyCoded/FoliaLib) (included) - Library for interfacing with Folia specific APIs, used for cross-platform timers.
+- [Paper API](https://github.com/PaperMC/Paper) (provided) - Native Paper/Folia API for async scheduling, chunk loading, and teleportation.
+
+### Removed Libraries
+- ~~PaperLib~~ - Removed, replaced with native Paper API (`Player.teleportAsync()`, `World.getChunkAtAsync()`)
+- ~~FoliaLib~~ - Removed, replaced with native Folia API (`Bukkit.getRegionScheduler()`, `Bukkit.getAsyncScheduler()`, `EntityScheduler`)
 
 ## Build instructions on Ubuntu
 
