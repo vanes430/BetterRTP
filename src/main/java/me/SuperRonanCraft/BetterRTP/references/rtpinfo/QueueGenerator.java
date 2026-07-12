@@ -3,15 +3,15 @@ package me.SuperRonanCraft.BetterRTP.references.rtpinfo;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.jetbrains.annotations.Nullable;
 
-import com.tcoded.folialib.wrapper.task.WrappedTask;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 
-import io.papermc.lib.PaperLib;
 import me.SuperRonanCraft.BetterRTP.BetterRTP;
 import me.SuperRonanCraft.BetterRTP.player.commands.RTP_SETUP_TYPE;
 import me.SuperRonanCraft.BetterRTP.player.rtp.RTP;
@@ -19,7 +19,6 @@ import me.SuperRonanCraft.BetterRTP.references.database.DatabaseHandler;
 import me.SuperRonanCraft.BetterRTP.references.helpers.HelperRTP;
 import me.SuperRonanCraft.BetterRTP.references.rtpinfo.worlds.RTPWorld;
 import me.SuperRonanCraft.BetterRTP.references.rtpinfo.worlds.WorldCustom;
-import me.SuperRonanCraft.BetterRTP.versions.AsyncHandler;
 
 public class QueueGenerator {
 
@@ -28,7 +27,7 @@ public class QueueGenerator {
     public static final int queueMax = 32, queueMin = 2; //Amount to ready up for each rtp world
     private final int queueMaxAttempts = 50;
     boolean generating;
-    private WrappedTask task;
+    private ScheduledTask task;
 
     public void unload() {
         if (task != null)
@@ -43,7 +42,7 @@ public class QueueGenerator {
 
     void generate(@Nullable RTPWorld rtpWorld) {
         if (!QueueHandler.isEnabled()) return;
-        AsyncHandler.asyncLater(() -> {
+        Bukkit.getAsyncScheduler().runDelayed(BetterRTP.getInstance(), task -> {
             if (!DatabaseHandler.getQueue().isLoaded()) {
                 generate(rtpWorld);
                 return;
@@ -53,12 +52,12 @@ public class QueueGenerator {
             //Queue after everything was loaded
             BetterRTP.debug("Attempting to queue up some more safe locations...");
             queueGenerator(new ReQueueData(rtpWorld, queueMax, queueMin, 0, "noone", 0));
-        }, 10L);
+        }, 10L * 50, TimeUnit.MILLISECONDS);
     }
 
     private void queueGenerator(ReQueueData data) {
         generating = true;
-        task = AsyncHandler.asyncLater(() -> {
+        task = Bukkit.getAsyncScheduler().runDelayed(BetterRTP.getInstance(), task -> {
             //BetterRTP.debug("Generating a new position... attempt # " + data.attempts);
             //Generate more locations
             //Rare cases where a rtp world didn't have a location generated (Permission Groups?)
@@ -107,7 +106,7 @@ public class QueueGenerator {
             }
             generating = false;
             BetterRTP.debug("Queueing paused, max queue limit reached!");
-        }, 20L/*delay before starting queue generator*/);
+        }, 20L * 50, TimeUnit.MILLISECONDS);
     }
 
     static class ReQueueData {
@@ -156,9 +155,9 @@ public class QueueGenerator {
     private void addQueue(RTPWorld rtpWorld, String id, ReQueueData reQueueData) {
         Location loc = RandomLocation.generateLocation(rtpWorld);
         if (loc != null) {
-            AsyncHandler.sync(() -> {
+            Bukkit.getRegionScheduler().run(BetterRTP.getInstance(), loc, task -> {
                 //BetterRTP.debug("Queued up a new position, attempts " + reQueueData.attempts);
-                PaperLib.getChunkAtAsync(loc)
+                loc.getWorld().getChunkAtAsync(loc)
                         .thenAccept(v -> {
                             Location safeLoc = RandomLocation.getSafeLocation(
                                     HelperRTP.getWorldType(rtpWorld.getWorld()),
@@ -169,7 +168,7 @@ public class QueueGenerator {
                                     rtpWorld.getBiomes());
                             //data.setLocation(safeLoc);
                             if (safeLoc != null) {
-                                AsyncHandler.async(() -> {
+                                Bukkit.getAsyncScheduler().runNow(BetterRTP.getInstance(), t -> {
                                     QueueData data = DatabaseHandler.getQueue().addQueue(safeLoc);
                                     if (data != null) {
                                         //queueList.add(data);

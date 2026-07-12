@@ -3,7 +3,6 @@ package me.SuperRonanCraft.BetterRTP.player.rtp.effects;
 import me.SuperRonanCraft.BetterRTP.BetterRTP;
 import me.SuperRonanCraft.BetterRTP.references.file.FileOther;
 import me.SuperRonanCraft.BetterRTP.references.player.HelperPlayer;
-import me.SuperRonanCraft.BetterRTP.versions.AsyncHandler;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -51,7 +50,7 @@ public class RTPEffect_Potions { //Potions AND Invincibility
     }
 
     public void giveEffects(Player p) {
-        AsyncHandler.syncAtEntity(p, () -> {
+        p.getScheduler().run(BetterRTP.getInstance(), task -> {
             if (invincibleEnabled)
                 HelperPlayer.getData(p).setInvincibleEndTime(System.currentTimeMillis() + (invincibleTime * 1000L));
             if (potionEnabled) {
@@ -64,7 +63,7 @@ public class RTPEffect_Potions { //Potions AND Invincibility
                 }
                 p.addPotionEffects(effects);
             }
-        });
+        }, () -> {});
     }
 
 }

@@ -5,7 +5,7 @@ import me.SuperRonanCraft.BetterRTP.references.customEvents.RTP_TeleportPostEven
 import me.SuperRonanCraft.BetterRTP.references.database.DatabaseHandler;
 import me.SuperRonanCraft.BetterRTP.references.database.DatabaseQueue;
 import me.SuperRonanCraft.BetterRTP.references.rtpinfo.worlds.RTPWorld;
-import me.SuperRonanCraft.BetterRTP.versions.AsyncHandler;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -84,7 +84,7 @@ public class QueueHandler implements Listener { //Randomly queues up some safe l
 
     public static void remove(Location loc) {
         if (!isEnabled()) return;
-        AsyncHandler.async(() -> {
+        Bukkit.getAsyncScheduler().runNow(BetterRTP.getInstance(), task -> {
             //Delete all queue data async
             if (DatabaseHandler.getQueue().removeLocation(loc)) {
                 //BetterRTP.getInstance().getQueue().queueList.remove(data);

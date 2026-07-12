@@ -3,6 +3,7 @@ package me.SuperRonanCraft.BetterRTP.references.rtpinfo;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.TimeUnit;
 
 import javax.annotation.Nullable;
 
@@ -19,7 +20,6 @@ import me.SuperRonanCraft.BetterRTP.references.file.FileOther;
 import me.SuperRonanCraft.BetterRTP.references.player.HelperPlayer;
 import me.SuperRonanCraft.BetterRTP.references.player.playerdata.PlayerData;
 import me.SuperRonanCraft.BetterRTP.references.rtpinfo.worlds.WorldPlayer;
-import me.SuperRonanCraft.BetterRTP.versions.AsyncHandler;
 
 public class CooldownHandler {
 
@@ -43,7 +43,7 @@ public class CooldownHandler {
     }
 
     private void queueDownload() {
-        AsyncHandler.asyncLater(() -> {
+        Bukkit.getAsyncScheduler().runDelayed(BetterRTP.getInstance(), task -> {
             if (cooldownByWorld && !DatabaseHandler.getCooldowns().isLoaded()) {
                queueDownload();
                return;
@@ -56,7 +56,7 @@ public class CooldownHandler {
             for (Player p : Bukkit.getOnlinePlayers())
                 loadPlayer(p);
             loaded = true;
-        }, 10L);
+        }, 10L * 50, TimeUnit.MILLISECONDS);
     }
 
     public void add(Player player, World world) {
@@ -128,7 +128,7 @@ public class CooldownHandler {
     }
 
     private void savePlayer(Player player, @Nullable World world, @Nullable CooldownData data, boolean remove) {
-        AsyncHandler.async(() -> {
+        Bukkit.getAsyncScheduler().runNow(BetterRTP.getInstance(), task -> {
                 if (world != null && data != null && getDatabaseWorlds() != null) { //Per World enabled?
                     if (!remove)
                         getDatabaseWorlds().setCooldown(world, data);

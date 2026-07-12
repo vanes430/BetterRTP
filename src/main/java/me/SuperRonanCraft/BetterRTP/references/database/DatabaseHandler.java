@@ -2,7 +2,7 @@ package me.SuperRonanCraft.BetterRTP.references.database;
 
 import lombok.Getter;
 import me.SuperRonanCraft.BetterRTP.BetterRTP;
-import me.SuperRonanCraft.BetterRTP.versions.AsyncHandler;
+import org.bukkit.Bukkit;
 
 public class DatabaseHandler {
 
@@ -12,7 +12,7 @@ public class DatabaseHandler {
     @Getter private final DatabaseChunkData databaseChunks = new DatabaseChunkData();
 
     public void load() {
-        AsyncHandler.async(() -> {
+        Bukkit.getAsyncScheduler().runNow(BetterRTP.getInstance(), task -> {
             databasePlayers.load();
             databaseCooldowns.load();
             databaseQueue.load();

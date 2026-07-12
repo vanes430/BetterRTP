@@ -1,6 +1,7 @@
 package me.SuperRonanCraft.BetterRTP.references.database;
 
-import me.SuperRonanCraft.BetterRTP.versions.AsyncHandler;
+import me.SuperRonanCraft.BetterRTP.BetterRTP;
+import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.block.Biome;
 
@@ -41,7 +42,7 @@ public class DatabaseChunkData extends SQLite {
 
 
     public void addChunk(Chunk chunk, int maxy, Biome biome) {
-        AsyncHandler.async(() -> {
+        Bukkit.getAsyncScheduler().runNow(BetterRTP.getInstance(), task -> {
             String pre = "INSERT OR REPLACE INTO ";
             String sql = pre + tables.get(0) + " ("
                     + COLUMNS.WORLD.name + ", "

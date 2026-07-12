@@ -8,7 +8,6 @@ import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import io.papermc.lib.PaperLib;
 import lombok.Getter;
 import me.SuperRonanCraft.BetterRTP.BetterRTP;
 import me.SuperRonanCraft.BetterRTP.references.customEvents.RTP_FailedEvent;
@@ -18,7 +17,6 @@ import me.SuperRonanCraft.BetterRTP.references.rtpinfo.QueueData;
 import me.SuperRonanCraft.BetterRTP.references.rtpinfo.QueueHandler;
 import me.SuperRonanCraft.BetterRTP.references.rtpinfo.RandomLocation;
 import me.SuperRonanCraft.BetterRTP.references.rtpinfo.worlds.WorldPlayer;
-import me.SuperRonanCraft.BetterRTP.versions.AsyncHandler;
 
 public class RTPPlayer {
 
@@ -49,8 +47,7 @@ public class RTPPlayer {
                 attempts++;
                 return;
             }
-            AsyncHandler.async(() -> {
-                Location loc;
+            Bukkit.getAsyncScheduler().runNow(BetterRTP.getInstance(), t -> {                Location loc;
                 if (event.getLocation() != null) // && WorldPlayer.checkIsValid(event.getLocation(), pWorld))
                     loc = event.getLocation();
                 else {
@@ -63,9 +60,9 @@ public class RTPPlayer {
                 }
                 attempts++; //Add an attempt
                 //Load chunk and find out if safe location (asynchronously)
-                AsyncHandler.sync(() -> {
+                Bukkit.getRegionScheduler().run(BetterRTP.getInstance(), loc, u -> {
                     try { //Prior to 1.12 this async chunk will NOT work
-                        CompletableFuture<Chunk> chunk = PaperLib.getChunkAtAsync(loc);
+                        CompletableFuture<Chunk> chunk = loc.getWorld().getChunkAtAsync(loc);
                         chunk.thenAccept(result -> {
                             //BetterRTP.debug("Checking location for " + p.getName());
                             attempt(sendi, loc);
@@ -94,7 +91,7 @@ public class RTPPlayer {
                     getPl().getCooldowns().add(player, worldPlayer.getWorld());
                 tpLoc.setYaw(player.getLocation().getYaw());
                 tpLoc.setPitch(player.getLocation().getPitch());
-                AsyncHandler.sync(() -> settings.teleport.sendPlayer(sendi, player, tpLoc, worldPlayer, attempts, type));
+                player.getScheduler().run(BetterRTP.getInstance(), task -> settings.teleport.sendPlayer(sendi, player, tpLoc, worldPlayer, attempts, type), () -> {});
             } else {
                 if (worldPlayer.getPlayerInfo().applyCooldown)
                     getPl().getCooldowns().removeCooldown(player, worldPlayer.getWorld());
