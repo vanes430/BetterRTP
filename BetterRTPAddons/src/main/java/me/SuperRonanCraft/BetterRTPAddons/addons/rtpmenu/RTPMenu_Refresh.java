@@ -8,15 +8,14 @@ import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 
 public class RTPMenu_Refresh implements Listener {
 
     private final AddonRTPMenu addon;
     private final Player player;
     private final int time;
-    private BukkitTask task;
+    private ScheduledTask task;
     private boolean opening = true;
 
     RTPMenu_Refresh(AddonRTPMenu addon, Player player, int time) {
@@ -38,11 +37,7 @@ public class RTPMenu_Refresh implements Listener {
             return;
         }
         opening = false;
-        this.task = new BukkitRunnable() {
-            @Override public void run() {
-                start();
-            }
-        }.runTaskLater(Main.getInstance(), time);
+        this.task = player.getScheduler().runDelayed(Main.getInstance(), t -> start(), null, time);
     }
 
     @EventHandler

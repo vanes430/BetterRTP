@@ -1,7 +1,5 @@
 package me.SuperRonanCraft.BetterRTPAddons.addons.parties;
 
-import io.papermc.lib.PaperLib;
-import lombok.Getter;
 import me.SuperRonanCraft.BetterRTP.BetterRTP;
 import me.SuperRonanCraft.BetterRTP.references.PermissionNode;
 import me.SuperRonanCraft.BetterRTP.references.Permissions;
@@ -11,16 +9,14 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerTeleportEvent;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
 public class PartyData {
-
-    @Getter private final Player leader;
-    @Getter private final HashMap<Player, Boolean> members = new HashMap<>();
-    @Getter private final List<Player> invited = new ArrayList<>();
+    private final Player leader;
+    private final HashMap<Player, Boolean> members = new HashMap<>();
+    private final List<Player> invited = new ArrayList<>();
 
     public PartyData(Player leader) {
         this.leader = leader;
@@ -87,25 +83,40 @@ public class PartyData {
             if (!p.equals(getLeader())) {
                 Location loc = e.getLocation();
                 //Async tp players
-                PaperLib.teleportAsync(p, loc, PlayerTeleportEvent.TeleportCause.PLUGIN).thenRun(() -> {
-                        /*BetterRTP.getInstance().getText().getSuccessBypass(p,
+                p.teleportAsync(loc, PlayerTeleportEvent.TeleportCause.PLUGIN).thenRun(() -> {
+                    /*BetterRTP.getInstance().getText().getSuccessBypass(p,
                                 String.valueOf(loc.getBlockX()),
                                 String.valueOf(loc.getBlockY()),
                                 String.valueOf(loc.getBlockZ()),
                                 loc.getWorld().getName(),
                                 1);*/
-                        BetterRTP.getInstance().getRTP().getTeleport().afterTeleport(p, loc, e.getWorldPlayer(), 0, e.getOldLocation(), e.getType());
+                    BetterRTP.getInstance().getRTP().getTeleport().afterTeleport(p, loc, e.getWorldPlayer(), 0, e.getOldLocation(), e.getType());
                 });
                 //Set cooldowns
                 if (!PermissionNode.BYPASS_COOLDOWN.check(p)) {
                     BetterRTP.getInstance().getCooldowns().add(p, loc.getWorld());
-                    //BetterRTP.getInstance().getPlayerDataManager().getData(p).getCooldowns().put(loc.getWorld(), new CooldownData(p.getUniqueId(), System.currentTimeMillis(), loc.getWorld()));
                 }
             }
         });
+        //BetterRTP.getInstance().getPlayerDataManager().getData(p).getCooldowns().put(loc.getWorld(), new CooldownData(p.getUniqueId(), System.currentTimeMillis(), loc.getWorld()));
     }
 
     public boolean isMember(Player member) {
         return this.members.containsKey(member);
+    }
+
+    @java.lang.SuppressWarnings("all")
+    public Player getLeader() {
+        return this.leader;
+    }
+
+    @java.lang.SuppressWarnings("all")
+    public HashMap<Player, Boolean> getMembers() {
+        return this.members;
+    }
+
+    @java.lang.SuppressWarnings("all")
+    public List<Player> getInvited() {
+        return this.invited;
     }
 }

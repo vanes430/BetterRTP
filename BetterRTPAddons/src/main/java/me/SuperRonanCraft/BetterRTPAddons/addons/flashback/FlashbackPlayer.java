@@ -1,6 +1,5 @@
 package me.SuperRonanCraft.BetterRTPAddons.addons.flashback;
 
-import io.papermc.lib.PaperLib;
 import me.SuperRonanCraft.BetterRTPAddons.Main;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -42,7 +41,7 @@ public class FlashbackPlayer {
             p.sendMessage("A Database error has occurred!");
         return () -> {
             plugin.msgs.getWarning(p);
-            PaperLib.teleportAsync(p, oldLoc);
+            p.teleportAsync(oldLoc);
             completed();
         };
     }

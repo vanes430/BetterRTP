@@ -1,6 +1,5 @@
 package me.SuperRonanCraft.BetterRTPAddons.addons.rtpmenu;
 
-import lombok.Getter;
 import me.SuperRonanCraft.BetterRTP.player.commands.RTPCommand;
 import me.SuperRonanCraft.BetterRTP.player.commands.types.CmdTeleport;
 import me.SuperRonanCraft.BetterRTP.references.customEvents.RTP_CommandEvent;
@@ -15,20 +14,17 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
-
 import javax.security.auth.login.Configuration;
 import java.util.*;
 
 public class AddonRTPMenu implements Addon, Listener {
-
-    public  static String name = "RTPMenu";
-    @Getter private final RTPMenu_Settings settings = new RTPMenu_Settings();
+    public static String name = "RTPMenu";
+    private final RTPMenu_Settings settings = new RTPMenu_Settings();
     private final HashMap<Player, MenuData> playerData = new HashMap<>();
-    @Getter private HashMap<String, RTPMenuWorldInfo> worlds = new HashMap<>();
+    private HashMap<String, RTPMenuWorldInfo> worlds = new HashMap<>();
 
     public MenuData getData(Player p) {
-        if (!playerData.containsKey(p))
-            playerData.put(p, new MenuData());
+        if (!playerData.containsKey(p)) playerData.put(p, new MenuData());
         return playerData.getOrDefault(p, null);
     }
 
@@ -39,8 +35,7 @@ public class AddonRTPMenu implements Addon, Listener {
 
     @Override
     public void load() {
-        for (Player p : playerData.keySet())
-            p.closeInventory();
+        for (Player p : playerData.keySet()) p.closeInventory();
         playerData.clear();
         settings.load(name); //Load settings
         ConfigurationSection config = getFile(Files.FILETYPE.CONFIG).getConfigurationSection("RTPMenu");
@@ -49,27 +44,22 @@ public class AddonRTPMenu implements Addon, Listener {
             for (Map.Entry<?, ?> entry : m.entrySet()) {
                 String world = entry.getKey().toString();
                 Map<?, ?> test = ((Map<?, ?>) m.get(world));
-                if (test == null)
-                    continue;
+                if (test == null) continue;
                 String item = "MAP";
                 String name = world;
                 List<String> lore = new ArrayList<>();
                 if (test.get("Item") != null) {
-                    if (test.get("Item").getClass() == String.class)
-                        item = String.valueOf(test.get("Item").toString());
+                    if (test.get("Item").getClass() == String.class) item = String.valueOf(test.get("Item").toString());
                 }
                 if (test.get("Name") != null) {
-                    if (test.get("Name").getClass() == String.class)
-                        name = String.valueOf(test.get("Name").toString());
+                    if (test.get("Name").getClass() == String.class) name = String.valueOf(test.get("Name").toString());
                 }
                 if (test.get("Lore") != null) {
-                    if (test.get("Lore").getClass() == ArrayList.class)
-                        lore = new ArrayList<String>((ArrayList) test.get("Lore"));
+                    if (test.get("Lore").getClass() == ArrayList.class) lore = new ArrayList<String>((ArrayList) test.get("Lore"));
                 }
                 int slot = 0;
                 if (test.get("Slot") != null) {
-                    if (test.get("Slot").getClass() == Integer.class)
-                        slot = (Integer) test.get("Slot");
+                    if (test.get("Slot").getClass() == Integer.class) slot = (Integer) test.get("Slot");
                 }
                 try {
                     worlds.put(world, new RTPMenuWorldInfo(name, Material.valueOf(item.toUpperCase()), lore, slot));
@@ -84,8 +74,7 @@ public class AddonRTPMenu implements Addon, Listener {
     @Override
     public void unload() {
         HandlerList.unregisterAll(this);
-        for (Player p : playerData.keySet())
-            p.closeInventory();
+        for (Player p : playerData.keySet()) p.closeInventory();
     }
 
     @Override
@@ -114,25 +103,33 @@ public class AddonRTPMenu implements Addon, Listener {
 
     private boolean validClick(InventoryClickEvent e) {
         //Not a player, or Not our inventory
-        if (!(e.getWhoClicked() instanceof Player) || e.isCancelled())
-            return false;
-            // Item is clicked
-        else if (e.getCurrentItem() == null || e.getCurrentItem().getType().equals(Material.AIR))
-            return false;
-        else if (e.getWhoClicked() instanceof Player) {
+        if (!(e.getWhoClicked() instanceof Player) || e.isCancelled()) return false;
+         else 
+        // Item is clicked
+        if (e.getCurrentItem() == null || e.getCurrentItem().getType().equals(Material.AIR)) return false;
+         else if (e.getWhoClicked() instanceof Player) {
             // Clicks the inventory
             MenuData data = playerData.getOrDefault((Player) e.getWhoClicked(), null);
             if (data != null) {
-                if (!e.getInventory().equals(data.getMenuInv()))
-                    return false;
-                    // Clicks their own inventory
-                else if (!Objects.equals(e.getClickedInventory(), data.getMenuInv())) {
+                if (!e.getInventory().equals(data.getMenuInv())) return false;
+                 else 
+                // Clicks their own inventory
+                if (!Objects.equals(e.getClickedInventory(), data.getMenuInv())) {
                     e.setCancelled(true);
                     return false;
                 }
-            } else
-                return false;
+            } else return false;
         }
         return true;
+    }
+
+    @java.lang.SuppressWarnings("all")
+    public RTPMenu_Settings getSettings() {
+        return this.settings;
+    }
+
+    @java.lang.SuppressWarnings("all")
+    public HashMap<String, RTPMenuWorldInfo> getWorlds() {
+        return this.worlds;
     }
 }
