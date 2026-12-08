@@ -1,0 +1,74 @@
+name: Java CI with Gradle
+
+on:
+  push:
+    branches: [ "master" ]
+    paths:
+      - 'BetterRTP-Core/src/**'
+      - 'BetterRTPAddons/src/**'
+      - 'build.gradle.kts'
+      - 'BetterRTP-Core/build.gradle.kts'
+      - 'BetterRTPAddons/build.gradle.kts'
+      - 'settings.gradle.kts'
+      - 'gradle.properties'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - '.github/workflows/build.yml'
+  pull_request:
+    branches: [ "master" ]
+    paths:
+      - 'BetterRTP-Core/src/**'
+      - 'BetterRTPAddons/src/**'
+      - 'build.gradle.kts'
+      - 'BetterRTP-Core/build.gradle.kts'
+      - 'BetterRTPAddons/build.gradle.kts'
+      - 'settings.gradle.kts'
+      - 'gradle.properties'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - '.github/workflows/build.yml'
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build with Gradle
+        run: ./gradlew clean build --console=plain --no-daemon
+
+      # Recreate the rolling release each run: updating assets on an existing
+      # release never refreshes its published date, delete + re-create does.
+      - name: Recreate latest release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release delete latest -y --cleanup-tag
+          fi
+          gh release create latest BetterRTP-Core/build/libs/BetterRTP-*.jar \
+            --title "Latest Release" \
+            --prerelease=false \
+            --target "$GITHUB_SHA"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BetterRTP
+          path: BetterRTP-Core/build/libs/BetterRTP-*.jar
