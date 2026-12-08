@@ -5,8 +5,7 @@ import me.SuperRonanCraft.BetterRTP.references.depends.DepEssentials;
 
 public class Custom {
 
-    static void postRTP(RTP_TeleportPostEvent e) {
-        DepEssentials.setBackLocation(e.getPlayer(), e.getOldLocation());
-    }
-
+  static void postRTP(RTP_TeleportPostEvent e) {
+    DepEssentials.setBackLocation(e.getPlayer(), e.getOldLocation());
+  }
 }

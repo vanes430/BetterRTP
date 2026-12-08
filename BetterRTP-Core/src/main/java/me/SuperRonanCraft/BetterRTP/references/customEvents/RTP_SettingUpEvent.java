@@ -5,24 +5,24 @@ import org.bukkit.event.Cancellable;
 
 public class RTP_SettingUpEvent extends RTPEvent implements Cancellable {
 
-    Player p;
-    boolean cancelled = false;
+  Player p;
+  boolean cancelled = false;
 
-    public RTP_SettingUpEvent(Player p) {
-        this.p = p;
-    }
+  public RTP_SettingUpEvent(Player p) {
+    this.p = p;
+  }
 
-    public Player getPlayer() {
-        return p;
-    }
+  public Player getPlayer() {
+    return p;
+  }
 
-    @Override
-    public boolean isCancelled() {
-        return cancelled;
-    }
+  @Override
+  public boolean isCancelled() {
+    return cancelled;
+  }
 
-    @Override
-    public void setCancelled(boolean b) {
-        cancelled = b;
-    }
+  @Override
+  public void setCancelled(boolean b) {
+    cancelled = b;
+  }
 }

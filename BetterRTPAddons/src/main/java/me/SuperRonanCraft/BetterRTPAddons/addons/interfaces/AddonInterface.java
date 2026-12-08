@@ -6,25 +6,21 @@ import me.SuperRonanCraft.BetterRTPAddons.util.Files;
 
 public class AddonInterface implements Addon {
 
-    private String name = "Interface";
+  private String name = "Interface";
 
-    @Override
-    public boolean isEnabled() {
-        return getFile(Files.FILETYPE.CONFIG).getBoolean(name + "Enabled");
-    }
+  @Override
+  public boolean isEnabled() {
+    return getFile(Files.FILETYPE.CONFIG).getBoolean(name + "Enabled");
+  }
 
-    @Override
-    public void load() {
+  @Override
+  public void load() {}
 
-    }
+  @Override
+  public void unload() {}
 
-    @Override
-    public void unload() {
-
-    }
-
-    @Override
-    public RTPCommand getCmd() {
-        return null;
-    }
+  @Override
+  public RTPCommand getCmd() {
+    return null;
+  }
 }

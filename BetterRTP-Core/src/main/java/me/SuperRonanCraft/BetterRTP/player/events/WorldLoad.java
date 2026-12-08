@@ -7,15 +7,20 @@ import org.bukkit.event.world.WorldLoadEvent;
 
 public class WorldLoad {
 
-    ScheduledTask loader;
+  ScheduledTask loader;
 
-    void load(WorldLoadEvent e) {
-        //BetterRTP.getInstance().getLogger().info("NEW WORLD!");
-        if (loader != null)
-            loader.cancel();
-        loader = Bukkit.getGlobalRegionScheduler().runDelayed(BetterRTP.getInstance(), task -> {
-            BetterRTP.debug("New world `" + e.getWorld().getName() + "` detected! Reloaded Databases!");
-            BetterRTP.getInstance().getDatabaseHandler().load();
-        }, 20L * 5);
-    }
+  void load(WorldLoadEvent e) {
+    // BetterRTP.getInstance().getLogger().info("NEW WORLD!");
+    if (loader != null) loader.cancel();
+    loader =
+        Bukkit.getGlobalRegionScheduler()
+            .runDelayed(
+                BetterRTP.getInstance(),
+                task -> {
+                  BetterRTP.debug(
+                      "New world `" + e.getWorld().getName() + "` detected! Reloaded Databases!");
+                  BetterRTP.getInstance().getDatabaseHandler().load();
+                },
+                20L * 5);
+  }
 }

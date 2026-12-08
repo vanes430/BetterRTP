@@ -4,6 +4,5 @@ import org.bukkit.command.CommandSender;
 
 public interface AddonsCommandsTabable {
 
-    void execute(CommandSender sendi, String label, String[] args);
-
+  void execute(CommandSender sendi, String label, String[] args);
 }

@@ -12,65 +12,65 @@ import org.bukkit.event.world.WorldLoadEvent;
 import org.bukkit.plugin.PluginManager;
 
 public class EventListener implements Listener {
-    private final Interact interact = new Interact();
-    private final WorldLoad worldLoad = new WorldLoad();
+  private final Interact interact = new Interact();
+  private final WorldLoad worldLoad = new WorldLoad();
 
-    public void registerEvents(BetterRTP pl) {
-        PluginManager pm = pl.getServer().getPluginManager();
-        pm.registerEvents(this, pl);
-    }
+  public void registerEvents(BetterRTP pl) {
+    PluginManager pm = pl.getServer().getPluginManager();
+    pm.registerEvents(this, pl);
+  }
 
-    public void load() {
-        interact.load();
-    }
+  public void load() {
+    interact.load();
+  }
 
-    @EventHandler
-    private void onLeave(PlayerQuitEvent e) {
-        Leave.event(e);
-    }
+  @EventHandler
+  private void onLeave(PlayerQuitEvent e) {
+    Leave.event(e);
+  }
 
-    @EventHandler
-    private void onJoin(PlayerJoinEvent e) {
-        Join.event(e);
-    }
+  @EventHandler
+  private void onJoin(PlayerJoinEvent e) {
+    Join.event(e);
+  }
 
-    @EventHandler
-    private void onInteract(PlayerInteractEvent e) {
-        interact.event(e);
-    }
+  @EventHandler
+  private void onInteract(PlayerInteractEvent e) {
+    interact.event(e);
+  }
 
-    @EventHandler
-    private void interact(SignChangeEvent e) {
-        interact.createSign(e);
-    }
+  @EventHandler
+  private void interact(SignChangeEvent e) {
+    interact.createSign(e);
+  }
 
-    @EventHandler
-    private void click(InventoryClickEvent e) {
-        Click.click(e);
-    }
+  @EventHandler
+  private void click(InventoryClickEvent e) {
+    Click.click(e);
+  }
 
-    @EventHandler
-    private void teleport(PlayerTeleportEvent e) {
-        Teleport.tpEvent(e);
-    }
+  @EventHandler
+  private void teleport(PlayerTeleportEvent e) {
+    Teleport.tpEvent(e);
+  }
 
-    @EventHandler
-    private void rtpPost(RTP_TeleportPostEvent e) {
-        Custom.postRTP(e);
-    }
+  @EventHandler
+  private void rtpPost(RTP_TeleportPostEvent e) {
+    Custom.postRTP(e);
+  }
 
-    @EventHandler
-    private void worldLoad(WorldLoadEvent e) {
-        worldLoad.load(e);
-    }
+  @EventHandler
+  private void worldLoad(WorldLoadEvent e) {
+    worldLoad.load(e);
+  }
 
-    @EventHandler
-    private void onRespawn(PlayerRespawnEvent e) {
-        Death.respawnEvent(e);
-    }
+  @EventHandler
+  private void onRespawn(PlayerRespawnEvent e) {
+    Death.respawnEvent(e);
+  }
 
-    @EventHandler
-    private void onDamage(EntityDamageEvent e) {
-        Damage.onEntityDamage(e);
-    }
+  @EventHandler
+  private void onDamage(EntityDamageEvent e) {
+    Damage.onEntityDamage(e);
+  }
 }

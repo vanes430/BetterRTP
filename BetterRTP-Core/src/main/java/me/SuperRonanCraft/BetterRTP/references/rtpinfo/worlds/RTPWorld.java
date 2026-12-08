@@ -1,43 +1,42 @@
 package me.SuperRonanCraft.BetterRTP.references.rtpinfo.worlds;
 
 import java.util.List;
-
-import org.bukkit.World;
-import org.jetbrains.annotations.Nullable;
-
-import org.jetbrains.annotations.NotNull;
 import me.SuperRonanCraft.BetterRTP.player.rtp.RTP_SHAPE;
+import org.bukkit.World;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public interface RTPWorld {
 
-    boolean getUseWorldborder();
+  boolean getUseWorldborder();
 
-    int getCenterX();
+  int getCenterX();
 
-    int getCenterZ();
+  int getCenterZ();
 
-    int getMaxRadius();
+  int getMaxRadius();
 
-    int getMinRadius();
+  int getMinRadius();
 
-    int getPrice();
+  int getPrice();
 
-    List<String> getBiomes();
+  List<String> getBiomes();
 
-    @NotNull World getWorld();
+  @NotNull
+  World getWorld();
 
-    RTP_SHAPE getShape();
+  RTP_SHAPE getShape();
 
-    int getMinY();
+  int getMinY();
 
-    int getMaxY();
+  int getMaxY();
 
-    @Nullable
-    default String getID() {
-        return null;
-    }
+  @Nullable
+  default String getID() {
+    return null;
+  }
 
-    long getCooldown();
+  long getCooldown();
 
-    boolean getRTPOnDeath();
+  boolean getRTPOnDeath();
 }

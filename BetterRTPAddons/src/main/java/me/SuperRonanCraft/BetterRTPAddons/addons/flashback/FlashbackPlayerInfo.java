@@ -5,25 +5,25 @@ import org.bukkit.entity.Player;
 
 public class FlashbackPlayerInfo {
 
-    private final Player player;
-    private final Location location;
-    private final Long time;
+  private final Player player;
+  private final Location location;
+  private final Long time;
 
-    public FlashbackPlayerInfo(Player player, Location location, Long time) {
-        this.player = player;
-        this.location = location;
-        this.time = time;
-    }
+  public FlashbackPlayerInfo(Player player, Location location, Long time) {
+    this.player = player;
+    this.location = location;
+    this.time = time;
+  }
 
-    public Player getPlayer() {
-        return player;
-    }
+  public Player getPlayer() {
+    return player;
+  }
 
-    public Location getLocation() {
-        return location;
-    }
+  public Location getLocation() {
+    return location;
+  }
 
-    public Long getTime() {
-        return time;
-    }
+  public Long getTime() {
+    return time;
+  }
 }

@@ -7,17 +7,16 @@ import org.bukkit.util.BlockIterator;
 
 public interface LocationFinder {
 
-    default Block getTargetBlock(Player player, int range) {
-        BlockIterator iter = new BlockIterator(player, range);
-        Block lastBlock = null;
-        while (iter.hasNext()) {
-            Block block = iter.next();
-            if (block.getType() != Material.AIR) {
-                lastBlock = block;
-                break;
-            }
-        }
-        return lastBlock;
+  default Block getTargetBlock(Player player, int range) {
+    BlockIterator iter = new BlockIterator(player, range);
+    Block lastBlock = null;
+    while (iter.hasNext()) {
+      Block block = iter.next();
+      if (block.getType() != Material.AIR) {
+        lastBlock = block;
+        break;
+      }
     }
-
+    return lastBlock;
+  }
 }

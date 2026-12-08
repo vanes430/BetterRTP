@@ -5,14 +5,14 @@ import org.bukkit.event.HandlerList;
 
 public class RTPEvent extends Event {
 
-    private static final HandlerList handler = new HandlerList();
+  private static final HandlerList handler = new HandlerList();
 
-    @Override
-    public HandlerList getHandlers() {
-        return handler;
-    }
+  @Override
+  public HandlerList getHandlers() {
+    return handler;
+  }
 
-    public static HandlerList getHandlerList() {
-        return handler;
-    }
+  public static HandlerList getHandlerList() {
+    return handler;
+  }
 }

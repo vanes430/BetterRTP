@@ -4,13 +4,13 @@ import me.SuperRonanCraft.BetterRTP.references.file.FileData;
 
 public interface MessageData {
 
-    String section();
+  String section();
 
-    String prefix();
+  String prefix();
 
-    FileData file();
+  FileData file();
 
-    default String get() {
-        return file().getString(prefix() + section());
-    }
+  default String get() {
+    return file().getString(prefix() + section());
+  }
 }

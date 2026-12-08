@@ -2,10 +2,9 @@ package me.SuperRonanCraft.BetterRTPAddons.addons.extraEffects;
 
 public interface ExtraEffectsEffect {
 
-    void load();
+  void load();
 
-    boolean isEnabled();
+  boolean isEnabled();
 
-    void unload();
-
+  void unload();
 }

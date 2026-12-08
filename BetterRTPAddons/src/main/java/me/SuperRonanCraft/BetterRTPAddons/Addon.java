@@ -5,20 +5,19 @@ import me.SuperRonanCraft.BetterRTPAddons.util.Files;
 
 public interface Addon {
 
-    //Addon will check if it can be enabled
-    boolean isEnabled();
+  // Addon will check if it can be enabled
+  boolean isEnabled();
 
-    //Load the addon if enabled
-    void load();
+  // Load the addon if enabled
+  void load();
 
-    //Unload the addon if enabled
-    void unload();
+  // Unload the addon if enabled
+  void unload();
 
-    RTPCommand getCmd();
+  RTPCommand getCmd();
 
-    //Ability to grab a file
-    default Files.FILETYPE getFile(Files.FILETYPE filetype) {
-        return Main.getInstance().getFiles().getType(filetype);
-    }
-
+  // Ability to grab a file
+  default Files.FILETYPE getFile(Files.FILETYPE filetype) {
+    return Main.getInstance().getFiles().getType(filetype);
+  }
 }

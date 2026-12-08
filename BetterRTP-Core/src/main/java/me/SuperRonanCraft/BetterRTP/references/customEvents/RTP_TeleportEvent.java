@@ -6,29 +6,29 @@ import org.bukkit.entity.Player;
 
 public class RTP_TeleportEvent extends RTPEvent {
 
-    Player p;
-    Location loc;
-    WORLD_TYPE worldType;
+  Player p;
+  Location loc;
+  WORLD_TYPE worldType;
 
-    public RTP_TeleportEvent(Player p, Location loc, WORLD_TYPE worldType) {
-        this.p = p;
-        this.loc = loc;
-        this.worldType = worldType;
-    }
+  public RTP_TeleportEvent(Player p, Location loc, WORLD_TYPE worldType) {
+    this.p = p;
+    this.loc = loc;
+    this.worldType = worldType;
+  }
 
-    public Player getPlayer() {
-        return p;
-    }
+  public Player getPlayer() {
+    return p;
+  }
 
-    public Location getLocation() {
-        return loc;
-    }
+  public Location getLocation() {
+    return loc;
+  }
 
-    public void changeLocation(Location loc) {
-        this.loc = loc;
-    }
+  public void changeLocation(Location loc) {
+    this.loc = loc;
+  }
 
-    public WORLD_TYPE getWorldType() {
-        return worldType;
-    }
+  public WORLD_TYPE getWorldType() {
+    return worldType;
+  }
 }

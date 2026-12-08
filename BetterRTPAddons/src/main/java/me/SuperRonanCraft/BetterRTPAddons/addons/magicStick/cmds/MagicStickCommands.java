@@ -5,6 +5,5 @@ import org.bukkit.command.CommandSender;
 
 public interface MagicStickCommands {
 
-    void execute(CommandSender sendi, String label, String[] args, AddonMagicStick addonPortals);
-
+  void execute(CommandSender sendi, String label, String[] args, AddonMagicStick addonPortals);
 }

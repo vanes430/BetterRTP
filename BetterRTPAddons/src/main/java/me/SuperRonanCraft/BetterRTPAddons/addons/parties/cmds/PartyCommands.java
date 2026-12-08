@@ -5,6 +5,5 @@ import org.bukkit.command.CommandSender;
 
 public interface PartyCommands {
 
-    void execute(CommandSender sendi, String label, String[] args, AddonParty addonPortals);
-
+  void execute(CommandSender sendi, String label, String[] args, AddonParty addonPortals);
 }

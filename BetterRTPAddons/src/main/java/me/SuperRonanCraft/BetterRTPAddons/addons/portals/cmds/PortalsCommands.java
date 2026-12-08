@@ -5,6 +5,5 @@ import org.bukkit.command.CommandSender;
 
 public interface PortalsCommands {
 
-    void execute(CommandSender sendi, String label, String[] args, AddonPortals addonPortals);
-
+  void execute(CommandSender sendi, String label, String[] args, AddonPortals addonPortals);
 }
